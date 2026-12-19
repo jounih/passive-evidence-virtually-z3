@@ -17,22 +17,22 @@
 \maketitle
 
 \begin{abstract}
-Let $G$ be an infinite finitely generated group equipped with a finite symmetric generating set, word distance $|\cdot|$, symmetric lazy random walk $P$, and massless harmonic field Hamiltonian with unit inertia and stiffness $L = I - P$. A static classical unit monopole at the identity $o \in G$ displaces the field mean by the Green function $u = L^{-1}\delta_o$. Without assuming spatial coordinates, Euclidean structure, polynomial volume growth, or a spectral gap, we prove that finite monopole self-energy ($u(o) < \infty$) and persistent distant vacuum distinguishability ($\limsup_{r\to\infty} E(A_r) > 0$ on concentric shells $A_r = \{x \in G : r \le |x| \le 2r\}$) hold simultaneously \emph{if and only if} $G$ is virtually $\mathbb{Z}^3$. The key upper bound uses Fej\'er-kernel polynomial approximations to suppress exterior evidence as $O(r^{3-D})$ (or faster than every inverse power for super-polynomial growth) even on gapless amenable groups of intermediate or exponential growth. Combined with our complementary-record propagation theorem, this links passive observability directly to an optimal active broadcasting law $T_{\mathrm{broadcast}}(N) = \Theta(N^{1/3}/B)$.
+Let $G$ be an infinite finitely generated group equipped with a finite symmetric generating set $S$, word distance $|\cdot|$, nearest-neighbor symmetric lazy random walk $P$ ($\operatorname{supp}(P(\cdot, o)) = S \cup \{o\}$), and massless harmonic field Hamiltonian with unit inertia and stiffness $L = I - P$. A static classical unit monopole at the identity $o \in G$ displaces the field mean by the Green function $u = L^{-1}\delta_o$. Without assuming spatial coordinates, Euclidean structure, polynomial volume growth, or a spectral gap, we prove that finite monopole self-energy ($u(o) < \infty$) and persistent distant vacuum distinguishability ($\limsup_{r\to\infty} E(A_r) > 0$ on concentric shells $A_r = \{x \in G : r \le |x| \le 2r\}$) hold simultaneously \emph{if and only if} $G$ is virtually $\mathbb{Z}^3$. The key upper bound uses Fej\'er-kernel polynomial approximations against the variational $L^{1/2}$ Schur complement to suppress exterior evidence as $O(r^{3-D})$ (or faster than every inverse power for super-polynomial growth) even on gapless amenable groups of intermediate or exponential growth.
 \end{abstract}
 
 \section{Model and Classification Theorem}
-Let $G$ be an infinite finitely generated group with finite symmetric generating set $S$, word metric $|x| = d(o, x)$, and symmetric lazy walk $P$ ($0 \le P \le I$) assigning strictly positive weight to every generator. Consider a massless bosonic harmonic field on $G$ with unit mass and stiffness $L = I - P$. A unit static source at $o$ shifts the equilibrium field by $u = L^{-1}\delta_o$. In the zero-temperature Gaussian vacuum, the position covariance is $X = \frac{1}{2} L^{-1/2}$. For any finite observation region $A \subset G$, the negative log root fidelity between the sourced and vacuum reduced states on $A$ is
+Let $G$ be an infinite finitely generated group with finite symmetric generating set $S$, word metric $|x| = d(o, x)$, and nearest-neighbor symmetric lazy walk $P$ ($0 \le P \le I$, supported strictly on $S \cup \{o\}$, i.e.\ $P(x, y) = 0$ whenever $d(x, y) > 1$ and $P(x, xs) > 0$ for every $s \in S$). Consider a massless bosonic harmonic field on $G$ with unit mass and stiffness $L = I - P$. A unit static source at $o$ shifts the equilibrium field by $u = L^{-1}\delta_o$. In the zero-temperature Gaussian vacuum, the position covariance is $X = \frac{1}{2} L^{-1/2}$. For any finite observation region $A \subset G$, the negative log root fidelity between the sourced and vacuum reduced states on $A$ is
 \[
   E(A) := \frac{1}{8}\,u_A^\top (X_{AA})^{-1} u_A = \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle f, u\rangle|^2}{8 \langle f, X f\rangle}.
 \]
 Define the exterior evidence $E(\mathrm{ext}_r)$ as the supremum of $E(A)$ over all finite $A \subset \{x \in G : |x| \ge r\}$, and let $A_r = \{x \in G : r \le |x| \le 2r\}$ be the ratio-$2$ shell.
 
 \begin{theorem}[Passive Vacuum Classification]\label{thm:z3}
-Under the harmonic Cayley-network model above:
+Under the nearest-neighbor harmonic Cayley-network model above:
 \begin{enumerate}
   \item Finite monopole self-energy ($u(o) < \infty$) and persistent distant shell evidence (satisfying $\limsup_{r\to\infty} E(A_r) > 0$) occur together if and only if $G$ is virtually $\mathbb{Z}^3$.
   \item When $G$ is virtually $\mathbb{Z}^3$, $E(A_r) = \Theta(1)$ is bounded above and below by positive constants.
-  \item For every other transient group in this class—including all groups of polynomial growth $D \ge 4$, intermediate growth, and exponential growth (with or without a spectral gap)—even the entire exterior loses the signal: $\lim_{r\to\infty} E(\mathrm{ext}_r) = 0$.
+  \item For every other transient group in this class---including all groups of polynomial growth $D \ge 4$, intermediate growth, and exponential growth (with or without a spectral gap)---even the entire exterior loses the signal: $\lim_{r\to\infty} E(\mathrm{ext}_r) = 0$.
   \item At any fixed positive temperature $T > 0$, $\lim_{r\to\infty} E_T(\mathrm{ext}_r) = 0$ for every transient group in this class.
 \end{enumerate}
 \end{theorem}
@@ -44,14 +44,14 @@ Let $\mu$ denote the spectral measure of $L = I - P$ at $\delta_o$.
 If the word balls of $G$ satisfy $V(R) \ge c R^D$ for all $R \ge 1$, then $\mu([0, x]) \lesssim x^{D/2}$ for all $x \in (0, 1]$.
 \end{lemma}
 \begin{proof}
-For any finitely supported $f$ on $G$, let $g$ be the average of right translates of $f$ over the ball $B_R$. By Young's inequality, $\|g\|_2 \le \|f\|_1 / \sqrt{V(R)}$, and telescoping along shortest generator paths gives $\|f - g\|_2 \le C R \langle f, L f\rangle^{1/2}$. Apply this to $f = P^t \delta_o$ ($\|f\|_1 = 1$) and choose $R \asymp \|f\|_2^{-2/D}$ so that $\|g\|_2 \le \frac{1}{2}\|f\|_2$. Then $\langle f, L f\rangle \ge c' \|f\|_2^{2 + 4/D}$. Because $0 \le P \le I$, $y_t := \|P^t\delta_o\|_2^2$ satisfies $y_t - y_{t+1} = \langle f, L(I + P) f\rangle \ge \langle f, L f\rangle \ge c' y_t^{1 + 2/D}$. Summing discrete increments of $y_t^{-2/D}$ yields $y_t \lesssim (1 + t)^{-D/2}$. Finally, $y_t = \int_0^2 (1 - \lambda)^{2t}\,d\mu(\lambda) \ge (1 - x)^{2\lfloor 1/x\rfloor}\mu([0, x])$ implies $\mu([0, x]) \lesssim x^{D/2}$.
+For any finitely supported $f$ on $G$, let $g$ be the average of right translates of $f$ over the ball $B_R$. By Young's inequality, $\|g\|_2 \le \|f\|_1 / \sqrt{V(R)}$, and telescoping along shortest generator paths gives $\|f - g\|_2 \le C R \langle f, L f\rangle^{1/2}$ (see~\cite{VaropoulosSaloffCosteCoulhon1992}). Apply this to $f = P^t \delta_o$ ($\|f\|_1 = 1$) and choose $R \asymp \|f\|_2^{-2/D}$ so that $\|g\|_2 \le \frac{1}{2}\|f\|_2$. Then $\langle f, L f\rangle \ge c' \|f\|_2^{2 + 4/D}$. Because $0 \le P \le I$, $y_t := \|P^t\delta_o\|_2^2$ satisfies $y_t - y_{t+1} = \langle f, L(I + P) f\rangle \ge \langle f, L f\rangle \ge c' y_t^{1 + 2/D}$. Summing discrete increments of $y_t^{-2/D}$ yields $y_t \lesssim (1 + t)^{-D/2}$. For $x \in (0, 1/2]$, $y_t = \int_0^2 (1 - \lambda)^{2t}\,d\mu(\lambda) \ge (1 - x)^{2\lfloor 1/x\rfloor}\mu([0, x]) \ge c_0\,\mu([0, x])$ implies $\mu([0, x]) \lesssim x^{D/2}$; for $x \in (1/2, 1]$, the trivial bound $\mu([0, x]) \le 1 \le 2^{D/2} x^{D/2}$ completes the claim.
 \end{proof}
 
 \begin{lemma}[Gapless Exterior Decay via Fej\'er Polynomials]\label{lem:fejer}
 If $V(R) \ge c R^D$ with $D > 3$, then $E(\mathrm{ext}_r) \lesssim r^{3 - D}$ as $r \to \infty$. If $V(R)$ grows faster than every polynomial, then $E(\mathrm{ext}_r) = O(r^{-M})$ for every $M > 0$.
 \end{lemma}
 \begin{proof}
-For any polynomial $p$ of degree $< r$, $p(L)\delta_o$ is supported in $\{|x| < r\}$, so $\langle f, p(L)\delta_o\rangle = 0$ for every $f$ supported in $\mathrm{ext}_r$. By Cauchy--Schwarz with $X = \frac{1}{2} L^{-1/2}$,
+Because $P$ is nearest-neighbor ($\operatorname{supp}(P(\cdot, o)) \subseteq S \cup \{o\}$), for any polynomial $p$ of degree $< r$ the vector $p(L)\delta_o$ is supported strictly in $\{|x| < r\}$, so $\langle f, p(L)\delta_o\rangle = 0$ for every $f$ supported in $\mathrm{ext}_r$. By Cauchy--Schwarz with $X = \frac{1}{2} L^{-1/2}$,
 \[
   E(A) = \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle L^{-1/4} f,\, L^{1/4}(L^{-1} - p(L))\delta_o\rangle|^2}{4 \|L^{-1/4} f\|_2^2}
   \le \frac{1}{4}\int_0^2 \lambda^{-3/2} |1 - \lambda p(\lambda)|^2\,d\mu(\lambda).
@@ -60,18 +60,18 @@ Writing $\lambda = \sin^2(\theta/2)$, choose the $k$-th power of the normalized 
 \[
   1 - \lambda p(\lambda) := \left(\frac{\sin(m\theta/2)}{m \sin(\theta/2)}\right)^{2k}, \qquad m = 1 + \lfloor r / k \rfloor,
 \]
-which is a polynomial in $\lambda$ of degree $k(m-1) \le r$ equal to $1$ at $\lambda = 0$, bounded in magnitude by $\min(1, (m^2\lambda)^{-k})$. Splitting the integral at $\lambda = m^{-2}$ and summing dyadic bands using Lemma~\ref{lem:spec} yields, for $4k > D - 3$,
+which is a polynomial in $\lambda$ of degree $k(m-1) \le r$ equal to $1$ at $\lambda = 0$ (hence $\deg(p) \le r - 1 < r$), bounded in magnitude by $\min(1, (m^2\lambda)^{-k})$. Splitting the integral at $\lambda = m^{-2}$ and summing dyadic bands using Lemma~\ref{lem:spec} yields, for $4k > D - 3$,
 \[
   \int_0^{m^{-2}} \lambda^{-3/2} d\mu + m^{-4k}\int_{m^{-2}}^2 \lambda^{-3/2 - 2k} d\mu \lesssim m^{3 - D} \asymp r^{3 - D}.
 \]
 At positive temperature $T > 0$, the thermal covariance $\frac{1}{2\sqrt{\lambda}}\coth(\sqrt{\lambda}/(2T)) \ge T/\lambda$ replaces $\lambda^{-3/2}/4$ by $\lambda^{-1}/(8T)$, and taking $1 - \lambda p(\lambda) = (1 - \lambda)^r$ gives $E_T(\mathrm{ext}_r) \to 0$ by Dominated Convergence whenever $u(o) = \int \lambda^{-1}\,d\mu < \infty$.
 \end{proof}
 
-\section{Proof of Theorem~\ref{thm:z3} and Active Broadcast Consequence}
+\section{Proof of Theorem~\ref{thm:z3}}
 \begin{proof}[Proof of Theorem~\ref{thm:z3}]
-By Kleiner's weak polynomial growth theorem (and Gromov's theorem), any finitely generated group that is not virtually nilpotent has volume growth faster than every polynomial, so Lemma~\ref{lem:fejer} yields $E(\mathrm{ext}_r) = O(r^{-\infty})$.
+By Kleiner's weak polynomial growth theorem~\cite{Kleiner2010} (and Gromov's theorem~\cite{Gromov1981}), any finitely generated group that is not virtually nilpotent has volume growth faster than every polynomial, so Lemma~\ref{lem:fejer} yields $E(\mathrm{ext}_r) = O(r^{-\infty})$.
 
-If $G$ is virtually nilpotent, the Bass--Guivarc'h formula assigns an integer growth degree $D \in \mathbb{N}$, and the Hebisch--Saloff-Coste Gaussian heat-kernel bounds imply transience ($u(o) < \infty$) if and only if $D > 2$, with $u(x) \asymp (1 + |x|)^{2 - D}$ and $X(x, y) \lesssim (1 + d(x, y))^{1 - D}$.
+If $G$ is virtually nilpotent, the Bass--Guivarc'h formula~\cite{Bass1972,Guivarch1973} assigns an integer growth degree $D \in \mathbb{N}$, and the Hebisch--Saloff-Coste Gaussian heat-kernel bounds~\cite{HebischSaloffCoste1993} imply transience ($u(o) < \infty$) if and only if $D > 2$, with $u(x) \asymp (1 + |x|)^{2 - D}$ and $X(x, y) \lesssim (1 + d(x, y))^{1 - D}$.
 \begin{itemize}
   \item For $D \in \{1, 2\}$, $u(o) = \infty$ (infinite monopole self-energy).
   \item For $D \ge 4$, Lemma~\ref{lem:fejer} gives $E(\mathrm{ext}_r) \lesssim r^{3 - D} \to 0$.
@@ -84,9 +84,9 @@ Finally, pass to a torsion-free nilpotent finite-index subgroup $H \le G$. By Ba
 Bounding $E(\mathrm{ext}_r)$ naively via $\|u|_{\mathrm{ext}_r}\|_2^2$ (ignoring the $L^{-1/2}$ vacuum covariance) yields only $r^{4-D}$, which diverges logarithmically at $D = 4$ and fails to rule out $4$-dimensional or Heisenberg growth. Testing against the variational Schur complement $L^{1/2}$ via finite-range Fej\'er polynomials lowers the exponent by one full power to the sharp $r^{3-D}$ scaling in Lemma~\ref{lem:fejer}, closing $D = 4$ and every super-cubic geometry cleanly.
 \end{remark}
 
-\begin{corollary}[Active Broadcast Consequence]
-When controllable pairwise copying edges coincide with the generators of $G$ under a complementary-record disturbance budget $B$, combining Theorem~\ref{thm:z3} with the operational propagation bound yields optimal reliable active broadcasting time $T_{\mathrm{broadcast}}(N) = \Theta(N^{1/3}/B)$ to $N$ independently readable receivers.
-\end{corollary}
+\begin{remark}[Active Broadcast Consequence]
+In companion work on finite-rate quantum copying protocols along the generating edges of $G$ under a complementary-record disturbance rate $B$~\cite{HelminenPassiveZ32026}, combining Theorem~\ref{thm:z3} ($V(r) = \Theta(r^3)$) with the causal propagation bound yields an optimal active broadcasting time $T_{\mathrm{broadcast}}(N) = \Theta(N^{1/3}/B)$ to $N$ independently readable receivers.
+\end{remark}
 
 \begin{table}[h]
 \centering
@@ -107,6 +107,13 @@ Exponential growth (gapped or gapless) & Yes & No ($O(r^{-\infty})$) \\
 \end{tabular}
 \end{table}
 
-\section{Reproducibility}
-Independent numerical checks on finite lattices, regular trees, and Fej\'er exterior bounds are verified in the companion verification scripts (\texttt{passive\_checks.py}, \texttt{test\_passive\_spin.py}, and Probe~1662).
+\begin{thebibliography}{9}
+\bibitem{Bass1972} H.~Bass, \emph{The degree of polynomial growth of finitely generated nilpotent groups}, Proc.\ London Math.\ Soc.\ \textbf{25} (1972), 603--614.
+\bibitem{Gromov1981} M.~Gromov, \emph{Groups of polynomial growth and expanding maps}, Publ.\ Math.\ IH\'ES \textbf{53} (1981), 53--73.
+\bibitem{Guivarch1973} Y.~Guivarc'h, \emph{Croissance polynomiale et p\'eriodes des fonctions harmoniques}, Bull.\ Soc.\ Math.\ France \textbf{101} (1973), 333--379.
+\bibitem{HebischSaloffCoste1993} W.~Hebisch and L.~Saloff-Coste, \emph{Gaussian estimates for Markov chains and random walks on groups}, Ann.\ Probab.\ \textbf{21} (1993), 673--709.
+\bibitem{Kleiner2010} B.~Kleiner, \emph{A new proof of Gromov's theorem on groups of polynomial growth}, J.\ Amer.\ Math.\ Soc.\ \textbf{23} (2010), 815--829.
+\bibitem{VaropoulosSaloffCosteCoulhon1992} N.~Th.~Varopoulos, L.~Saloff-Coste, and T.~Coulhon, \emph{Analysis and Geometry on Groups}, Cambridge Univ.\ Press (1992).
+\bibitem{HelminenPassiveZ32026} J.~Helminen, \emph{Verification scripts and companion source bundle}, \url{https://github.com/jounih/passive-evidence-virtually-z3} (2026).
+\end{thebibliography}
 \end{document}
