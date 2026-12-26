@@ -1,34 +1,37 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,microtype,xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 \setlength{\emergencystretch}{1.5em}
 
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Passive Vacuum Observability Uniquely Selects Virtually \texorpdfstring{$\mathbb{Z}^3$}{Z3} Cayley Networks}}
+\title{\textbf{Passive Vacuum Observability Uniquely Selects Virtually \texorpdfstring{$\mathbb{Z}^3$}{Z3} Cayley Networks and Spectral Dimension \texorpdfstring{$d_s = 3\gamma$}{ds = 3gamma}}}
 \author{Jouni Helminen}
-\date{December 19, 2026}
+\date{December 25, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Let $G$ be an infinite finitely generated group equipped with a finite symmetric generating set $S$, word distance $|\cdot|$, nearest-neighbor symmetric lazy random walk $P$ ($\operatorname{supp}(P(\cdot, o)) = S \cup \{o\}$), and massless harmonic field Hamiltonian with unit inertia and stiffness $L = I - P$. A static classical unit monopole at the identity $o \in G$ displaces the field mean by the Green function $u = L^{-1}\delta_o$. Without assuming spatial coordinates, Euclidean structure, polynomial volume growth, or a spectral gap, we prove that finite monopole self-energy ($u(o) < \infty$) and persistent distant vacuum distinguishability ($\limsup_{r\to\infty} E(A_r) > 0$ on concentric shells $A_r = \{x \in G : r \le |x| \le 2r\}$) hold simultaneously \emph{if and only if} $G$ is virtually $\mathbb{Z}^3$. The key upper bound uses Fej\'er-kernel polynomial approximations against the variational $L^{1/2}$ Schur complement to suppress exterior evidence as $O(r^{3-D})$ (or faster than every inverse power for super-polynomial growth) even on gapless amenable groups of intermediate or exponential growth.
+Let $G$ be an infinite finitely generated group equipped with a finite symmetric generating set $S$, word distance $|\cdot|$, a $G$-invariant nearest-neighbor symmetric lazy random walk $P$ driven by a symmetric probability measure supported on $S \cup \{o\}$ with $0 \le P \le I$, and a massless harmonic field Hamiltonian with unit inertia and stiffness $L = I - P$. A static classical unit monopole at the identity $o \in G$ displaces the field mean by the Green function $u = L^{-1}\delta_o$. Without assuming spatial coordinates, Euclidean structure, polynomial volume growth, or a spectral gap, we prove that finite monopole self-energy ($u(o) < \infty$) and persistent distant vacuum distinguishability ($\limsup_{r\to\infty} E(A_r) > 0$ on concentric shells $A_r = \{x \in G : r \le |x| \le 2r\}$) hold simultaneously \emph{if and only if} $G$ is virtually $\mathbb{Z}^3$. The key upper bound uses Fej\'er-kernel polynomial approximations against the variational $L^{1/2}$ Schur complement to suppress exterior evidence as $O(r^{3-D})$ (or faster than every inverse power for super-polynomial growth) even on gapless amenable groups of intermediate or exponential growth. We then extend this classification far beyond Cayley graphs to arbitrary infinite locally finite graphs and fractals with generalized massless dispersion $\omega(L) = L^{\gamma/2}$ ($\gamma > 0$): local return-probability decay $p_{2t}(o,o) \lesssim (1+t)^{-d_s/2}$ with $d_s > 3\gamma$ alone forces $\lim_{r\to\infty} E_\gamma(\mathrm{ext}_r) = 0$ (even without a spectral gap), while under volume regularity $(V_{d_f})$ and sub-Gaussian heat-kernel bounds $(HK_{d_f, d_w})$ ($d_w \ge 2$, $0 < \gamma \le 2$, $d_s = 2 d_f / d_w$) we prove the sharp two-sided anomalous-walk law $E_\gamma(A_r) \asymp r^{\frac{d_w}{2}(3\gamma - d_s)}$ for all $d_s > 2\gamma$, revealing a four-phase fractal diagram with an infrared orthogonality catastrophe on $2\gamma < d_s < 3\gamma$ and uniquely selecting spectral dimension $d_s = 3\gamma$ ($d_s = 3$ for $\gamma=1$ regardless of walk dimension $d_w$, and $d_s = 6$ for biharmonic/Lifshitz $\gamma=2$). Finally, we show that in $D = 3$ ($\gamma = 1$) every higher $2^\ell$-pole source ($\ell \ge 1$, including discrete spin-$1$ Maxwell plaquette current loops) decays as $O(r^{-2\ell})$ while fermionic Dirac fields vanish at linear order by superselection, illustrate the sharp $D=4$ boundary on the discrete Heisenberg group $H_3(\mathbb{Z})$, treat gapped and gapless exponential-growth Cayley networks, and record the breakdown of distant observability at any positive temperature $T > 0$ or bare mass $m > 0$.
 \end{abstract}
 
 \section{Model and Classification Theorem}
-Let $G$ be an infinite finitely generated group with finite symmetric generating set $S$, word metric $|x| = d(o, x)$, and nearest-neighbor symmetric lazy walk $P$ ($0 \le P \le I$, supported strictly on $S \cup \{o\}$, i.e.\ $P(x, y) = 0$ whenever $d(x, y) > 1$ and $P(x, xs) > 0$ for every $s \in S$). Consider a massless bosonic harmonic field on $G$ with unit mass and stiffness $L = I - P$. A unit static source at $o$ shifts the equilibrium field by $u = L^{-1}\delta_o$. In the zero-temperature Gaussian vacuum, the position covariance is $X = \frac{1}{2} L^{-1/2}$. For any finite observation region $A \subset G$, the negative log root fidelity between the sourced and vacuum reduced states on $A$ is
+Let $G$ be an infinite finitely generated group with finite symmetric generating set $S$, word metric $|x| = d(o, x)$, and a $G$-invariant nearest-neighbor symmetric lazy random walk $P$, meaning $P(gx, gy) = P(x, y) = \nu(x^{-1}y)$ for a symmetric probability measure $\nu$ supported strictly on $S \cup \{o\}$ ($\nu(s) = \nu(s^{-1}) > 0$ for every $s \in S$, and $P(x, y) = 0$ whenever $d(x, y) > 1$) satisfying $0 \le P \le I$ (for instance, $\nu(o) \ge \frac{1}{2}$). Consider a massless bosonic harmonic field on $G$ with unit inertia and stiffness $L = I - P$, whose spectrum therefore satisfies $\operatorname{spec}(L) \subseteq [0, 1]$. A unit static source at $o$ shifts the equilibrium field mean by $u = L^{-1}\delta_o$. In the zero-temperature Gaussian vacuum, the position covariance is $X = \frac{1}{2} L^{-1/2}$. For any finite observation region $A \subset G$, the sourced and unsourced reduced states $\rho_A^u, \rho_A^0$ on $A$ are (generally mixed, entangled) zero-temperature Gaussian states sharing the same block-diagonal position--momentum covariance $X_{AA} \oplus P_{AA}$ and differing solely by the position displacement $(u_A, 0)$. By the exact mixed-state Gaussian Uhlmann fidelity formula~\cite{Scutaru1998,BanchiBraunsteinPirandola2015}, $F(\rho_A^u, \rho_A^0) = \exp\bigl(-\frac{1}{4}\,u_A^\top (X_{AA})^{-1} u_A\bigr)$, so the negative log root fidelity is
 \[
-  E(A) := \frac{1}{8}\,u_A^\top (X_{AA})^{-1} u_A = \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle f, u\rangle|^2}{8 \langle f, X f\rangle}.
+  E(A) := -\ln\sqrt{F(\rho_A^u, \rho_A^0)} = \frac{1}{8}\,u_A^\top (X_{AA})^{-1} u_A = \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle f, u\rangle|^2}{8 \langle f, X f\rangle}.
 \]
+The same formula holds at any positive temperature $T > 0$ with $X$ replaced by the thermal position covariance $X_T = \frac{1}{2} L^{-1/2}\coth\!\bigl(L^{1/2}/(2T)\bigr)$, giving the thermal evidence $E_T(A)$.
 Define the exterior evidence $E(\mathrm{ext}_r)$ as the supremum of $E(A)$ over all finite $A \subset \{x \in G : |x| \ge r\}$, and let $A_r = \{x \in G : r \le |x| \le 2r\}$ be the ratio-$2$ shell.
 
 \begin{theorem}[Passive Vacuum Classification]\label{thm:z3}
-Under the nearest-neighbor harmonic Cayley-network model above:
+Under the $G$-invariant nearest-neighbor harmonic Cayley-network model above:
 \begin{enumerate}
   \item Finite monopole self-energy ($u(o) < \infty$) and persistent distant shell evidence (satisfying $\limsup_{r\to\infty} E(A_r) > 0$) occur together if and only if $G$ is virtually $\mathbb{Z}^3$.
   \item When $G$ is virtually $\mathbb{Z}^3$, $E(A_r) = \Theta(1)$ is bounded above and below by positive constants.
@@ -38,60 +41,225 @@ Under the nearest-neighbor harmonic Cayley-network model above:
 \end{theorem}
 
 \section{Spectral-Measure and Fej\'er Exterior Bounds Without a Spectral Gap}
-Let $\mu$ denote the spectral measure of $L = I - P$ at $\delta_o$.
+Let $\mu$ denote the spectral measure of $L = I - P$ at $\delta_o$, supported on $\operatorname{spec}(L) \subseteq [0, 1]$.
 
 \begin{lemma}[Nash--Varopoulos Spectral-Measure Bound]\label{lem:spec}
 If the word balls of $G$ satisfy $V(R) \ge c R^D$ for all $R \ge 1$, then $\mu([0, x]) \lesssim x^{D/2}$ for all $x \in (0, 1]$.
 \end{lemma}
 \begin{proof}
-For any finitely supported $f$ on $G$, let $g$ be the average of right translates of $f$ over the ball $B_R$. By Young's inequality, $\|g\|_2 \le \|f\|_1 / \sqrt{V(R)}$, and telescoping along shortest generator paths gives $\|f - g\|_2 \le C R \langle f, L f\rangle^{1/2}$ (see~\cite{VaropoulosSaloffCosteCoulhon1992}). Apply this to $f = P^t \delta_o$ ($\|f\|_1 = 1$) and choose $R \asymp \|f\|_2^{-2/D}$ so that $\|g\|_2 \le \frac{1}{2}\|f\|_2$. Then $\langle f, L f\rangle \ge c' \|f\|_2^{2 + 4/D}$. Because $0 \le P \le I$, $y_t := \|P^t\delta_o\|_2^2$ satisfies $y_t - y_{t+1} = \langle f, L(I + P) f\rangle \ge \langle f, L f\rangle \ge c' y_t^{1 + 2/D}$. Summing discrete increments of $y_t^{-2/D}$ yields $y_t \lesssim (1 + t)^{-D/2}$. For $x \in (0, 1/2]$, $y_t = \int_0^2 (1 - \lambda)^{2t}\,d\mu(\lambda) \ge (1 - x)^{2\lfloor 1/x\rfloor}\mu([0, x]) \ge c_0\,\mu([0, x])$ implies $\mu([0, x]) \lesssim x^{D/2}$; for $x \in (1/2, 1]$, the trivial bound $\mu([0, x]) \le 1 \le 2^{D/2} x^{D/2}$ completes the claim.
+For any finitely supported $f$ on $G$, let $g$ be the average of right translates of $f$ over the ball $B_R$. By Young's inequality on the discrete group $G$, $\|g\|_2 \le \|f\|_1 / \sqrt{V(R)}$, and $G$-invariance with telescoping along shortest generator paths gives $\|f - g\|_2 \le C R \langle f, L f\rangle^{1/2}$ (see~\cite{VaropoulosSaloffCosteCoulhon1992}). Apply this to $f = P^t \delta_o$ ($\|f\|_1 = 1$) and choose $R \asymp \|f\|_2^{-2/D}$ so that $\|g\|_2 \le \frac{1}{2}\|f\|_2$. Then $\langle f, L f\rangle \ge c' \|f\|_2^{2 + 4/D}$. Because $0 \le P \le I$, $y_t := \|P^t\delta_o\|_2^2$ satisfies $y_t - y_{t+1} = \langle f, L(I + P) f\rangle \ge \langle f, L f\rangle \ge c' y_t^{1 + 2/D}$. Summing discrete increments of the convex function $y_t^{-2/D}$ yields $y_t \lesssim (1 + t)^{-D/2}$. Since $\operatorname{spec}(L) \subseteq [0, 1]$, for $x \in (0, 1/2]$ we have $y_t = \int_0^1 (1 - \lambda)^{2t}\,d\mu(\lambda) \ge (1 - x)^{2\lfloor 1/x\rfloor}\mu([0, x]) \ge c_0\,\mu([0, x])$, implying $\mu([0, x]) \lesssim x^{D/2}$; for $x \in (1/2, 1]$, the trivial bound $\mu([0, x]) \le 1 \le 2^{D/2} x^{D/2}$ completes the claim.
 \end{proof}
 
 \begin{lemma}[Gapless Exterior Decay via Fej\'er Polynomials]\label{lem:fejer}
 If $V(R) \ge c R^D$ with $D > 3$, then $E(\mathrm{ext}_r) \lesssim r^{3 - D}$ as $r \to \infty$. If $V(R)$ grows faster than every polynomial, then $E(\mathrm{ext}_r) = O(r^{-M})$ for every $M > 0$.
 \end{lemma}
 \begin{proof}
-Because $P$ is nearest-neighbor ($\operatorname{supp}(P(\cdot, o)) \subseteq S \cup \{o\}$), for any polynomial $p$ of degree $< r$ the vector $p(L)\delta_o$ is supported strictly in $\{|x| < r\}$, so $\langle f, p(L)\delta_o\rangle = 0$ for every $f$ supported in $\mathrm{ext}_r$. By Cauchy--Schwarz with $X = \frac{1}{2} L^{-1/2}$,
+Because $P$ is nearest-neighbor ($\operatorname{supp}(P(\cdot, o)) \subseteq S \cup \{o\}$), for any polynomial $p$ of degree $< r$ the vector $p(L)\delta_o$ is supported strictly in $\{|x| < r\}$, so $\langle f, p(L)\delta_o\rangle = 0$ for every $f$ supported in $\mathrm{ext}_r$. Since $\operatorname{spec}(L) \subseteq [0, 1]$, by Cauchy--Schwarz with $X = \frac{1}{2} L^{-1/2}$,
 \[
   E(A) = \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle L^{-1/4} f,\, L^{1/4}(L^{-1} - p(L))\delta_o\rangle|^2}{4 \|L^{-1/4} f\|_2^2}
-  \le \frac{1}{4}\int_0^2 \lambda^{-3/2} |1 - \lambda p(\lambda)|^2\,d\mu(\lambda).
+  \le \frac{1}{4}\int_0^1 \lambda^{-3/2} |1 - \lambda p(\lambda)|^2\,d\mu(\lambda).
 \]
-Writing $\lambda = \sin^2(\theta/2)$, choose the $k$-th power of the normalized Fej\'er kernel
+Writing $\lambda = \sin^2(\theta/2)$ (which parametrizes the entire spectrum $[0, 1]$ for $\theta \in [0, \pi]$), choose the $k$-th power of the normalized Fej\'er kernel
 \[
   1 - \lambda p(\lambda) := \left(\frac{\sin(m\theta/2)}{m \sin(\theta/2)}\right)^{2k}, \qquad m = 1 + \lfloor r / k \rfloor,
 \]
 which is a polynomial in $\lambda$ of degree $k(m-1) \le r$ equal to $1$ at $\lambda = 0$ (hence $\deg(p) \le r - 1 < r$), bounded in magnitude by $\min(1, (m^2\lambda)^{-k})$. Splitting the integral at $\lambda = m^{-2}$ and summing dyadic bands using Lemma~\ref{lem:spec} yields, for $4k > D - 3$,
 \[
-  \int_0^{m^{-2}} \lambda^{-3/2} d\mu + m^{-4k}\int_{m^{-2}}^2 \lambda^{-3/2 - 2k} d\mu \lesssim m^{3 - D} \asymp r^{3 - D}.
+  \int_0^{m^{-2}} \lambda^{-3/2}\,d\mu + m^{-4k}\int_{m^{-2}}^1 \lambda^{-3/2 - 2k}\,d\mu \lesssim m^{3 - D} \asymp r^{3 - D}.
 \]
-At positive temperature $T > 0$, the thermal covariance $\frac{1}{2\sqrt{\lambda}}\coth(\sqrt{\lambda}/(2T)) \ge T/\lambda$ replaces $\lambda^{-3/2}/4$ by $\lambda^{-1}/(8T)$, and taking $1 - \lambda p(\lambda) = (1 - \lambda)^r$ gives $E_T(\mathrm{ext}_r) \to 0$ by Dominated Convergence whenever $u(o) = \int \lambda^{-1}\,d\mu < \infty$.
+At positive temperature $T > 0$, the thermal covariance $\frac{1}{2\sqrt{\lambda}}\coth(\sqrt{\lambda}/(2T)) \ge T/\lambda$ replaces $\lambda^{-3/2}/4$ by $\lambda^{-1}/(8T)$, and taking $1 - \lambda p(\lambda) = (1 - \lambda)^r$ gives $E_T(\mathrm{ext}_r) \le \frac{1}{8T}\int_0^1 \lambda^{-1}(1 - \lambda)^{2r}\,d\mu(\lambda) \to 0$ by Dominated Convergence whenever $u(o) = \int_0^1 \lambda^{-1}\,d\mu(\lambda) < \infty$.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:z3}}
 \begin{proof}[Proof of Theorem~\ref{thm:z3}]
 By Kleiner's weak polynomial growth theorem~\cite{Kleiner2010} (and Gromov's theorem~\cite{Gromov1981}), any finitely generated group that is not virtually nilpotent has volume growth faster than every polynomial, so Lemma~\ref{lem:fejer} yields $E(\mathrm{ext}_r) = O(r^{-\infty})$.
 
-If $G$ is virtually nilpotent, the Bass--Guivarc'h formula~\cite{Bass1972,Guivarch1973} assigns an integer growth degree $D \in \mathbb{N}$, and the Hebisch--Saloff-Coste Gaussian heat-kernel bounds~\cite{HebischSaloffCoste1993} imply transience ($u(o) < \infty$) if and only if $D > 2$, with $u(x) \asymp (1 + |x|)^{2 - D}$ and $X(x, y) \lesssim (1 + d(x, y))^{1 - D}$.
+If $G$ is virtually nilpotent, the Bass--Guivarc'h formula~\cite{Bass1972,Guivarch1973} assigns an integer growth degree $D \in \mathbb{N}$, and the $G$-invariant Hebisch--Saloff-Coste Gaussian heat-kernel bounds~\cite{HebischSaloffCoste1993} imply transience ($u(o) < \infty$) if and only if $D > 2$, with $u(x) \asymp (1 + |x|)^{2 - D}$ and $X(x, y) \lesssim (1 + d(x, y))^{1 - D}$.
 \begin{itemize}
   \item For $D \in \{1, 2\}$, $u(o) = \infty$ (infinite monopole self-energy).
   \item For $D \ge 4$, Lemma~\ref{lem:fejer} gives $E(\mathrm{ext}_r) \lesssim r^{3 - D} \to 0$.
-  \item For $D = 3$, inserting a ball of radius $r/4$ inside $A_r$ gives $\sim r^3$ sites with constant witness sum $\sim r^2$ and covariance row sums $O(r)$, yielding $E(A_r) \gtrsim 1$. Conversely, extending $u|_{A_r}$ by a cutoff $v = \eta u$ supported in $[r/2, 3r]$ with $|\nabla \eta| = O(1/r)$ gives $\|v\|_2^2 = O(r)$, $\langle v, L v\rangle = O(r^{-1})$, and hence $E(A_r) \le \frac{1}{4}\|v\|_2\sqrt{\langle v, L v\rangle} = O(1)$.
+  \item For $D = 3$ and $r \ge 8$, inserting a ball $B \subset A_r$ of radius $\lfloor r/4 \rfloor$ gives $|B| \asymp r^3$ sites on which the constant test vector $f = \mathbf{1}_B$ satisfies $\langle f, u\rangle \asymp r^2$. For every $x \in B$, setting $R = \lfloor r/2 \rfloor$ so $B \subseteq B(x, R)$, summation by parts over word-metric balls $B(x, j)$ uses only $V(j) \asymp j^3$ and $X(x, y) \lesssim (1 + d(x, y))^{-2}$ to bound the covariance row sum:
+  \[
+    \sum_{y \in B} X(x, y) \lesssim (1 + R)^{-2} V(R) + \sum_{j=0}^{R-1} \Bigl((1 + j)^{-2} - (2 + j)^{-2}\Bigr) V(j) = O(r),
+  \]
+  giving $\langle f, X f\rangle = O(r^4)$ and $E(A_r) \ge |\langle f, u\rangle|^2 / (8\langle f, X f\rangle) \gtrsim 1$. Conversely, for $r \ge 4$, extend $u|_{A_r}$ by $v = \eta u$ using a radial cutoff $0 \le \eta \le 1$ equal to $1$ on $A_r$, supported in $\{r/2 \le |x| \le 3r\}$, and satisfying $|\eta(x) - \eta(y)| = O(1/r)$ across generating edges. Because $o \notin \operatorname{supp}(\eta)$, $Lu = 0$ on $\operatorname{supp}(\eta)$ and hence $\langle \eta^2 u, Lu\rangle = 0$. The discrete Caccioppoli identity
+  \[
+    \bigl(\eta(x)u(x) - \eta(y)u(y)\bigr)^2 - \bigl(\eta(x)^2 u(x) - \eta(y)^2 u(y)\bigr)\bigl(u(x) - u(y)\bigr) = \bigl(\eta(x) - \eta(y)\bigr)^2 u(x) u(y)
+  \]
+  therefore yields $\langle v, Lv\rangle = \frac{1}{2}\sum_{x, y} P(x, y)\bigl(\eta(x) - \eta(y)\bigr)^2 u(x)u(y) = O(r^3 \cdot r^{-2} \cdot r^{-2}) = O(r^{-1})$ without any pointwise gradient bound on $u$, while $\|v\|_2^2 = O(r)$. Since $\langle f, u\rangle = \langle f, v\rangle$ for $\operatorname{supp}(f) \subset A_r$, Cauchy--Schwarz gives $E(A_r) \le \frac{1}{4}\langle v, L^{1/2} v\rangle \le \frac{1}{4}\|v\|_2\sqrt{\langle v, Lv\rangle} = O(1)$.
 \end{itemize}
-Finally, pass to a torsion-free nilpotent finite-index subgroup $H \le G$. By Bass--Guivarc'h, $D = \sum_{k \ge 1} k\,\operatorname{rank}(H_k / H_{k+1})$. If $H$ were non-Abelian, then $\operatorname{rank}(H_1 / H_2) \ge 2$ and $\operatorname{rank}(H_2 / H_3) \ge 1$, forcing $D \ge 2\cdot 1 + 1\cdot 2 = 4$ (the smallest example being the $3$-dimensional discrete Heisenberg group $H_3(\mathbb{Z})$, which has growth degree $D = 4$). Thus $D = 3$ forces $H \cong \mathbb{Z}^3$, so $G$ is virtually $\mathbb{Z}^3$.
+Finally, pass to a torsion-free nilpotent finite-index subgroup $H \le G$. By Bass--Guivarc'h, $D = \sum_{k \ge 1} k\,\operatorname{rank}(H_k / H_{k+1})$. If $H$ were non-Abelian, then $\operatorname{rank}(H_1 / H_2) \ge 2$ and $\operatorname{rank}(H_2 / H_3) \ge 1$, forcing $D \ge 2\cdot 1 + 1\cdot 2 = 4$. Thus $D = 3$ forces $H \cong \mathbb{Z}^3$, so $G$ is virtually $\mathbb{Z}^3$.
 \end{proof}
 
-\begin{remark}[Why the Variational $L^{1/2}$ Schur Complement Is Essential]
-Bounding $E(\mathrm{ext}_r)$ naively via $\|u|_{\mathrm{ext}_r}\|_2^2$ (ignoring the $L^{-1/2}$ vacuum covariance) yields only $r^{4-D}$, which diverges logarithmically at $D = 4$ and fails to rule out $4$-dimensional or Heisenberg growth. Testing against the variational Schur complement $L^{1/2}$ via finite-range Fej\'er polynomials lowers the exponent by one full power to the sharp $r^{3-D}$ scaling in Lemma~\ref{lem:fejer}, closing $D = 4$ and every super-cubic geometry cleanly.
+\section{Universal Spectral-Dimension Selection \texorpdfstring{$d_s = 3\gamma$}{ds = 3gamma} on Arbitrary Infinite Graphs and Fractals}
+\label{sec:fractals}
+
+Theorem~\ref{thm:z3} admits a sharp universal generalization to arbitrary infinite connected locally finite graphs $\Gamma = (V, E)$ (no group symmetry, no Euclidean structure, and arbitrary anomalous walk dimension $d_w \ge 2$) and arbitrary massless fractional/higher-derivative dispersion $\omega(L) = L^{\gamma/2}$ ($\gamma > 0$). Let $c_{xy} = c_{yx} \ge 0$ be symmetric nearest-neighbor edge conductances ($c_{xy} = 0$ for $d(x, y) > 1$), let $m(x) := \sum_y c_{xy} \in (0, \infty)$ be the vertex measure, and let $P f(x) := m(x)^{-1}\sum_y c_{xy} f(y)$ be the reversible nearest-neighbor lazy walk on $\ell^2(V, m)$ satisfying $0 \le P \le I$, with $L := I - P$ ($\operatorname{spec}(L) \subseteq [0, 1]$) and heat kernel $p_t(x, y) := m(y)^{-1} P^t(x, y)$. Fix an origin $o \in V$, let $\delta_o := m(o)^{-1}\mathbf{1}_o \in \ell^2(V, m)$ (so $\langle f, \delta_o\rangle_m = f(o)$), let $\mu_o$ be the spectral measure of $L$ at $\delta_o$, and set
+\[
+  X_\gamma := \frac{1}{2} L^{-\gamma/2}, \qquad
+  u_\gamma := L^{-\gamma}\delta_o, \qquad
+  E_\gamma(A) := \sup_{\operatorname{supp}(f) \subset A} \frac{|\langle f, u_\gamma\rangle_m|^2}{4\langle f, L^{-\gamma/2} f\rangle_m}.
+\]
+
+\begin{theorem}[Universal Spectral-Dimension Selection and Anomalous-Walk Law]\label{thm:spectral-selection}
+Let $\Gamma = (V, E)$ be any infinite connected locally finite graph with reversible nearest-neighbor lazy walk $P$ ($0 \le P \le I$, $L = I - P$), and fix $\gamma > 0$.
+\begin{enumerate}
+  \item \textbf{Gapless exterior suppression from local return decay alone:} Suppose the on-diagonal return probability at $o$ obeys $p_{2t}(o, o) \lesssim (1 + t)^{-d_s/2}$ for all $t \ge 0$ with $d_s > 3\gamma$. Then $\lim_{r\to\infty} E_\gamma(\mathrm{ext}_r) = 0$; quantitatively,
+  \[
+    E_\gamma(\mathrm{ext}_r) \;=\;
+    \begin{cases}
+      O\bigl(r^{-(d_s - 3\gamma)}\bigr), & \gamma \in \mathbb{N},\\
+      O\bigl((r / \ln r)^{-(d_s - 3\gamma)}\bigr), & \text{real }\gamma > 0,
+    \end{cases}
+  \]
+  and $E_\gamma(\mathrm{ext}_r) = O(r^{-\infty})$ whenever $p_{2t}(o,o) = O((1+t)^{-M})$ for every $M > 0$ ($d_s = \infty$).
+  \item \textbf{Two-sided anomalous-walk scaling under $(V_{d_f}) + (HK_{d_f, d_w})$:} Suppose $\Gamma$ satisfies volume regularity $(V_{d_f})$, namely $m(B(x, r)) \asymp (1 + r)^{d_f}$ uniformly for all $x \in V, r \ge 0$, and two-sided sub-Gaussian heat-kernel bounds $(HK_{d_f, d_w})$ with walk dimension $d_w \ge 2$:
+  \[
+    p_t(x, y) \;\asymp\; t^{-d_f / d_w} \exp\!\left(-c\left(\frac{d(x, y)^{d_w}}{t}\right)^{\frac{1}{d_w - 1}}\right)
+    \qquad \bigl(t \ge d(x, y) \vee 1\bigr)
+  \]
+  (with the upper bound holding for all $t \ge 1$). Let $d_s := 2 d_f / d_w$ be the spectral dimension, and fix $0 < \gamma \le 2$. Then:
+  \begin{enumerate}
+    \item Finite monopole self-energy holds if and only if $d_s > 2\gamma$: $u_\gamma(o) < \infty \iff d_s > 2\gamma$.
+    \item For every $d_s > 2\gamma$, the concentric shell evidence obeys the exact two-sided anomalous-walk scaling
+    \begin{equation}
+      E_\gamma(A_r) \;\asymp\; r^{\frac{d_w}{2}(3\gamma - d_s)}
+      \qquad (r \ge 8),
+      \label{eq:anomalous-shell}
+    \end{equation}
+    and for every $d_s > 3\gamma$, the full exterior obeys $E_\gamma(\mathrm{ext}_r) \asymp r^{-\frac{d_w}{2}(d_s - 3\gamma)}$.
+    \item \textbf{Unique critical selection $d_s = 3\gamma$:} Requiring both finite monopole self-energy ($u_\gamma(o) < \infty$) and non-degenerate scale-invariant shell fidelity ($0 < \liminf_{r\to\infty} E_\gamma(A_r) \le \limsup_{r\to\infty} E_\gamma(A_r) < \infty$) uniquely selects
+    \[
+      d_s \;=\; 3\gamma,
+    \]
+    yielding $d_s = 3$ for standard massless fields ($\gamma = 1$, independent of the anomalous walk dimension $d_w \ge 2$) and $d_s = 6$ for biharmonic/Lifshitz fields ($\gamma = 2$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (1).} For any $x \in (0, 1/2]$, setting $t := \lfloor 1/(2x)\rfloor \ge 1$ yields
+\[
+  e^{-2}\mu_o([0, x]) \;\le\; (1 - x)^{2t}\mu_o([0, x]) \;\le\; \int_0^1 (1 - \lambda)^{2t}\,d\mu_o(\lambda) \;=\; p_{2t}(o, o) \;\lesssim\; x^{d_s/2},
+\]
+so $\mu_o([0, x]) \lesssim x^{d_s/2}$ on $(0, 1]$. For any polynomial $q$ of degree $< r$, nearest-neighbor locality implies $\operatorname{supp}(q(L)\delta_o) \subset \{d(o, x) < r\}$, so Cauchy--Schwarz on $\ell^2(V, m)$ gives
+\begin{equation}
+  E_\gamma(\mathrm{ext}_r) \;\le\; \frac{1}{4}\int_0^1 \lambda^{-3\gamma/2}\bigl|1 - \lambda^\gamma q(\lambda)\bigr|^2\,d\mu_o(\lambda).
+  \label{eq:var-gamma}
+\end{equation}
+When $\gamma \in \mathbb{N}$, pick an integer $k$ with $4k > d_s - 3\gamma$, set $m := 1 + \lfloor r / (\gamma k)\rfloor$, and let $S(\lambda) := \bigl(\frac{\sin(m\theta/2)}{m\sin(\theta/2)}\bigr)^{2k} \in [0, 1]$ ($\lambda = \sin^2(\theta/2)$). Because $S(0) = 1$, the polynomial $1 - R(\lambda) := (1 - S(\lambda))^\gamma$ is divisible by $\lambda^\gamma$, so $R(\lambda) = 1 - \lambda^\gamma q(\lambda)$ with $\deg(q) = \gamma k(m - 1) - \gamma < r$, and satisfies $0 \le R(\lambda) = S(\lambda)\sum_{j=0}^{\gamma-1}(1 - S(\lambda))^j \le \gamma \min(1, (m^2\lambda)^{-k})$. Splitting~\eqref{eq:var-gamma} at $\lambda = m^{-2}$ and summing dyadic bands against $\mu_o([0, x]) \lesssim x^{d_s/2}$ yields $E_\gamma(\mathrm{ext}_r) \lesssim m^{3\gamma - d_s} \asymp r^{-(d_s - 3\gamma)}$.
+
+For general real $\gamma > 0$, use the exact Laplace identity $\lambda^{-\gamma} = \frac{1}{\Gamma(\gamma)}\int_0^\infty s^{\gamma-1}e^{-s\lambda}\,ds$. On the affine variable $x = 2\lambda - 1 \in [-1, 1]$, the function $e^{-s\lambda} = e^{-(s/2)(1+x)}$ is entire and bounded on the Bernstein ellipse $E_\rho$ ($\rho > 1$) by $\exp\!\bigl(\frac{s(\rho-1)^2}{4\rho}\bigr)$, so its degree-$(r-1)$ Chebyshev truncation $p_{r-1, s}(\lambda)$ satisfies
+\[
+  \sup_{\lambda \in [0, 1]}\bigl|e^{-s\lambda} - p_{r-1, s}(\lambda)\bigr| \;\le\; \frac{2\rho^{-r}}{\rho - 1}\exp\!\left(\frac{s(\rho - 1)^2}{4\rho}\right).
+\]
+Choosing $\rho = 2$ for $s < 2r$ and $\rho = 1 + r/s$ for $s \ge 2r$ gives error $\lesssim s\,e^{-r^2/(4s)} + e^{-0.44 r}$. Fixing $M > \frac{d_s}{2} + \gamma + 2$ and $T := r^2 / (4 M \ln r)$, set the degree-$(r-1)$ polynomial $q(\lambda) := \frac{1}{\Gamma(\gamma)}\int_0^T s^{\gamma-1} p_{r-1, s}(\lambda)\,ds$. Then $|\lambda^{-\gamma} - q(\lambda)| \le \Delta_{\mathrm{poly}}(\lambda) + \Delta_{\mathrm{tail}}(\lambda)$, where $\sup_{[0,1]}|\Delta_{\mathrm{poly}}| \lesssim T^{\gamma+1} r^{-M} \lesssim r^{-(d_s - 3\gamma)/2 - 1}$ and $\Delta_{\mathrm{tail}}(\lambda) = \lambda^{-\gamma}\Gamma(\gamma, T\lambda)/\Gamma(\gamma)$ obeys $\Gamma(\gamma, u)/\Gamma(\gamma) \le \min(1, C_\gamma u^{\gamma-1} e^{-u})$ for $u \ge 1$. Substituting into~\eqref{eq:var-gamma} gives $E_\gamma(\mathrm{ext}_r) \lesssim T^{-(d_s - 3\gamma)/2} \asymp (r/\ln r)^{-(d_s - 3\gamma)}$; if $d_s = \infty$, choosing $d_s$ arbitrarily large gives $O(r^{-\infty})$.
+
+\emph{Part (2).} Expanding $L^{-\gamma} = (I - P)^{-\gamma} = \sum_{t=0}^\infty \binom{t+\gamma-1}{t} P^t$ with $\binom{t+\gamma-1}{t} \asymp (1 + t)^{\gamma - 1}$ and $p_t(o, o) \asymp (1+t)^{-d_s/2}$ yields $u_\gamma(o) \asymp \sum_{t=0}^\infty (1+t)^{\gamma - 1 - d_s/2}$, which converges iff $d_s > 2\gamma$, proving~(a). Assuming $d_s > 2\gamma$, substituting $t \asymp d(o, x)^{d_w} s$ into $(HK_{d_f, d_w})$ yields the two-sided potential and covariance estimates
+\[
+  u_\gamma(x) \;\asymp\; (1 + d(o, x))^{\gamma d_w - d_f},
+  \qquad
+  X_\gamma(x, y) \;\asymp\; (1 + d(x, y))^{\frac{\gamma}{2} d_w - d_f}.
+\]
+For the lower bound in~(b), pick a ball $B = B(x_0, \lfloor r/4\rfloor) \subset A_r$ and test $f = \mathbf{1}_B$: $\langle f, u_\gamma\rangle_m \asymp r^{d_f}\cdot r^{\gamma d_w - d_f} = r^{\gamma d_w}$, while summation by parts over balls $B(x, j)$ ($x \in B$) gives $\sum_{y \in B} m(y) X_\gamma(x, y) \lesssim r^{\frac{\gamma}{2} d_w}$ and hence $\langle f, X_\gamma f\rangle_m \lesssim r^{d_f + \frac{\gamma}{2} d_w}$, yielding $E_\gamma(A_r) \gtrsim r^{\frac{3\gamma}{2} d_w - d_f} = r^{\frac{d_w}{2}(3\gamma - d_s)}$.
+
+For the matching upper bound in~(b), by the Grigor'yan--Telcs / Barlow characterization of $(V_{d_f}) + (HK_{d_f, d_w})$~\cite{GrigoryanTelcs2002,Barlow2004}, there exists a capacitary cutoff $\eta : V \to [0, 1]$ equal to $1$ on $A_r$, supported in $\widetilde{A}_r := \{r/2 \le d(o, x) \le 3r\}$, with Dirichlet energy $\mathcal{E}(\eta, \eta) = \langle \eta, L\eta\rangle_m \lesssim r^{d_f - d_w}$. Put $v := \eta u_\gamma$; then $\|v\|_m^2 \lesssim r^{d_f} \cdot r^{2(\gamma d_w - d_f)} = r^{2\gamma d_w - d_f}$. By the discrete Caccioppoli identity,
+\[
+  \langle v, L v\rangle_m \;=\; \langle \eta^2 u_\gamma, L u_\gamma\rangle_m + \frac{1}{2}\sum_{x,y} c_{xy}\bigl(\eta(x) - \eta(y)\bigr)^2 u_\gamma(x) u_\gamma(y).
+\]
+The second term is bounded by $(\sup_{\widetilde{A}_r} u_\gamma)^2 \mathcal{E}(\eta, \eta) \lesssim r^{(2\gamma - 1)d_w - d_f}$. For the first term: when $\gamma = 1$, $L u_1 = \delta_o$ vanishes on $\widetilde{A}_r$; when $1 < \gamma \le 2$, $L u_\gamma = u_{\gamma - 1}$ gives $\langle \eta^2 u_\gamma, u_{\gamma-1}\rangle_m \lesssim r^{d_f}\cdot r^{\gamma d_w - d_f}\cdot r^{(\gamma - 1)d_w - d_f} = r^{(2\gamma - 1)d_w - d_f}$; and when $0 < \gamma < 1$, expanding $L^{1-\gamma} = I - \sum_{t \ge 1}(-1)^{t-1}\binom{1-\gamma}{t} P^t$ shows $(L u_\gamma)(x) < 0$ for every $x \neq o$, so $\langle \eta^2 u_\gamma, L u_\gamma\rangle_m < 0$. In all cases $0 < \gamma \le 2$, $\langle v, L v\rangle_m \lesssim r^{(2\gamma - 1)d_w - d_f}$. Because $\lambda \mapsto \lambda^{\gamma/2}$ is concave on $[0, 1]$ for $0 < \gamma \le 2$, spectral H\"older gives
+\[
+  E_\gamma(A_r) \;\le\; \frac{1}{4}\langle v, L^{\gamma/2} v\rangle_m
+  \;\le\; \frac{1}{4}\bigl(\|v\|_m^2\bigr)^{1 - \gamma/2}\langle v, L v\rangle_m^{\gamma/2}
+  \;\lesssim\; r^{\frac{3\gamma}{2} d_w - d_f} \;=\; r^{\frac{d_w}{2}(3\gamma - d_s)}.
+\]
+When $d_s > 3\gamma$, decomposing $\mathbf{1}_{\mathrm{ext}_r} = \sum_{j=0}^\infty \psi_j$ into capacitary dyadic annuli ($\psi_j = \chi_{2^j r} - \chi_{2^{j+1} r}$) and applying the Hilbert-space triangle inequality in the norm $\|w\|_{L^{\gamma/2}} := \langle w, L^{\gamma/2} w\rangle_m^{1/2}$ to $v = \sum_{j=0}^\infty \psi_j u_\gamma$ gives $E_\gamma(\mathrm{ext}_r)^{1/2} \le \frac{1}{2}\sum_{j=0}^\infty \|\psi_j u_\gamma\|_{L^{\gamma/2}} \lesssim \sum_{j=0}^\infty (2^j r)^{-\frac{d_w}{4}(d_s - 3\gamma)} \asymp r^{-\frac{d_w}{4}(d_s - 3\gamma)}$, proving $E_\gamma(\mathrm{ext}_r) \asymp r^{-\frac{d_w}{2}(d_s - 3\gamma)}$. Part~(c) is immediate from~\eqref{eq:anomalous-shell}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Four-phase fractal observability diagram under $(V_{d_f}) + (HK_{d_f, d_w})$ ($0 < \gamma \le 2$, $d_s = 2 d_f / d_w$).}
+\label{tab:four-phase}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.7cm} c >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}p{4.8cm} @{}}
+\toprule
+Spectral Regime & Self-Energy & Shell Scaling $E_\gamma(A_r)$ & Physical / Fidelity Phase \\
+\midrule
+$d_s \le 2\gamma$ & $u_\gamma(o)=\infty$ & Undefined (divergent) & UV/IR recurrence (e.g.\ Sierpi\'nski gasket, $d_s \approx 1.365$, $\gamma=1$) \\
+$2\gamma < d_s < 3\gamma$ & Finite & $r^{\frac{d_w}{2}(3\gamma - d_s)} \to +\infty$ & \textbf{Infrared orthogonality catastrophe} ($F \to 0$; e.g.\ 3D Menger sponge) \\
+\textbf{$d_s = 3\gamma$} & \textbf{Finite} & \textbf{$\Theta(1)$ (scale-invariant)} & \textbf{Unique critical phase} ($d_s=3$ at $\gamma=1$; $d_s=6$ at $\gamma=2$) \\
+$d_s > 3\gamma$ & Finite & $r^{-\frac{d_w}{2}(d_s - 3\gamma)} \to 0$ & Far-field privacy / exterior erasure ($F \to 1$; e.g.\ $\mathbb{Z}^4, H_3(\mathbb{Z})$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Multipole Privacy, Spin-1 Maxwell Loops, and the Dirac Boundary}
+\label{sec:multipole-maxwell}
+
+On Euclidean lattices $\mathbb{Z}^D$ ($\gamma = 1$, $d_s = D$), Theorem~\ref{thm:spectral-selection} also explains why passive far-field observability in $D = 3$ is an exclusive signature of monopole charge ($\ell = 0$), whereas all higher multipoles, static magnetic loops, and fermionic fields are automatically far-field private.
+
+\begin{proposition}[Multipole Privacy, Spin-1 Maxwell Dipoles, and Fermionic Superselection]\label{prop:multipole-maxwell-dirac}
+Consider massless free fields on $\mathbb{Z}^D$ at $T = 0$ ($\gamma = 1$).
+\begin{enumerate}
+  \item \textbf{Multipole exponent shift ($-2\ell$):} A static $2^\ell$-pole scalar source $J^{(\ell)} = \nabla^\alpha \delta_o$ ($|\alpha| = \ell \ge 0$, discrete difference of order $\ell$) shifts the field mean by $u^{(\ell)} = L^{-1}\nabla^\alpha\delta_o$ and satisfies
+  \[
+    E^{(\ell)}(\mathrm{ext}_r) \;\lesssim\; r^{3 - D - 2\ell} \qquad (D + 2\ell > 3).
+  \]
+  In particular, at $D = 3$, \emph{only} the monopole ($\ell = 0$) leaves a persistent $\Theta(1)$ far-field vacuum record, whereas every dipole ($\ell = 1$, $O(r^{-2})$) and higher multipole ($\ell \ge 2$, $O(r^{-2\ell})$) is erased at infinity.
+  \item \textbf{Spin-1 discrete Maxwell plaquette current loops:} On the cubic cell complex of $\mathbb{Z}^D$ with coboundary operators $d_0, d_1$ and Hodge $1$-form Laplacian $\Delta_1 = d_0 d_0^* + d_1^* d_1$, a localized static magnetic dipole (plaquette current loop $J = d_1^* \delta_{p_0}$, satisfying $\operatorname{div} J = d_0^* J = 0$) sources the Coulomb-gauge vector potential $A = \Delta_1^{-1} d_1^* \delta_{p_0}$ whose $1$-form components are $\ell = 1$ first-order discrete differences of the scalar Green function. Hence its gauge-invariant vacuum evidence decays as $E_{\mathrm{Maxwell}}(\mathrm{ext}_r) \lesssim r^{1 - D}$ ($O(r^{-2})$ in $D = 3$).
+  \item \textbf{Fermionic Dirac superselection boundary:} For a free lattice massless Dirac field on $\mathbb{Z}^D$, $\mathbb{Z}_2$ fermion-number parity superselection enforces $\langle \psi_x\rangle = 0$ identically for all physical states, forbidding any linear monopole displacement. The leading local static perturbation is a quadratic impurity $\delta H = \varepsilon \psi_o^\dagger M \psi_o$, which shifts the ground-state two-point correlation matrix $C(x, y) = \langle \psi_x^\dagger \psi_y\rangle$ by $|\delta C(x, y)| = O(\varepsilon r^{1 - 2D})$ for $|x|, |y| \asymp r$, giving Hilbert--Schmidt perturbation $\|\delta C_{\mathrm{ext}_r}\|_F^2 = O(\varepsilon^2 r^{2 - 2D}) \to 0$ for every $D \ge 2$ ($O(r^{-4})$ in $D = 3$; $D = 1$ is marginal at $O(1)$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1)} In Fourier variables $\theta \in [-\pi, \pi]^D$ where $\lambda(\theta) = \frac{1}{D}\sum_{j=1}^D \sin^2(\theta_j/2) \asymp |\theta|^2$, the spectral measure of $J^{(\ell)} = \nabla^\alpha\delta_o$ satisfies $d\mu^{(\ell)}(\theta) = \prod_{j=1}^D |e^{i\theta_j} - 1|^{2\alpha_j}\frac{d^D\theta}{(2\pi)^D} \lesssim \lambda^\ell d\mu_0(\theta)$ and $\operatorname{supp}(J^{(\ell)}) \subseteq B(o, \ell)$. Applying the Fej\'er polynomial $1 - \lambda p(\lambda)$ of Lemma~\ref{lem:fejer} with degree $\deg(p) < r - \ell$ (so $\operatorname{supp}(p(L)J^{(\ell)}) \subset \{|x| < r\}$) gives
+\[
+  E^{(\ell)}(\mathrm{ext}_r) \;\le\; \frac{1}{4}\int_0^1 \lambda^{-3/2 + \ell}\bigl|1 - \lambda p(\lambda)\bigr|^2\,d\mu_0(\lambda) \;\lesssim\; r^{3 - D - 2\ell}
+\]
+for $4k > D + 2\ell - 3$.
+\emph{(2)} In Coulomb gauge ($d_0^* A = 0$), $\Delta_1 A = d_1^* \delta_{p_0}$ acts componentwise as the scalar Laplacian $L$ on each directed edge orientation, while $d_1^* \delta_{p_0}$ is a signed sum of four first-order edge differences ($\ell = 1$). Applying~(1) componentwise in the transverse vacuum sector yields $E_{\mathrm{Maxwell}}(\mathrm{ext}_r) \lesssim r^{3 - D - 2} = r^{1 - D}$.
+\emph{(3)} Any physical state commutes with $(-1)^F$, forcing $\langle \psi_x\rangle = 0$. For $h \mapsto h + \varepsilon |o\rangle M \langle o|$, the first-order Riesz perturbation of the ground-state projector $C = \frac{1}{2}(I - h/|h|)$ is $\delta C(x, y) = -\frac{\varepsilon}{\pi}\int_{-\infty}^\infty ((i\omega - h)^{-1}|o\rangle M \langle o|(i\omega - h)^{-1})_{xy}\,d\omega$. Since $(i\omega - h)^{-1}(x, o)$ decays exponentially in $|\omega||x|$ at scale $|\omega| \sim 1/r$ with magnitude $O(r^{1 - D})$, integrating over $\omega$ gives $|\delta C(x, y)| = O(\varepsilon r^{1 - 2D})$ on $|x|, |y| \asymp r$, and summing $|\delta C(x, y)|^2$ over dyadic shells in $\mathrm{ext}_r$ yields $\|\delta C_{\mathrm{ext}_r}\|_F^2 = O(\varepsilon^2 r^{2 - 2D})$ for all $D \ge 2$.
+\end{proof}
+
+\section{Worked Examples and Boundary Remarks}
+
+\begin{example}[The Discrete $3$-Dimensional Heisenberg Group $H_3(\mathbb{Z})$]\label{ex:heisenberg}
+Consider the discrete Heisenberg group
+\[
+  H_3(\mathbb{Z}) = \langle a, b, c \mid [a, b] = c,\; [a, c] = [b, c] = 1 \rangle
+\]
+with symmetric generating set $S = \{a^{\pm 1}, b^{\pm 1}\}$ (or $\{a^{\pm 1}, b^{\pm 1}, c^{\pm 1}\}$) and any $H_3(\mathbb{Z})$-invariant lazy walk $P$. Although $H_3(\mathbb{Z})$ has Hirsch length $3$ (and embeds as a cocompact lattice in the $3$-dimensional Lie group $H_3(\mathbb{R})$), its lower central series satisfies $\operatorname{rank}(H_1/H_2) = 2$ and $\operatorname{rank}(H_2/H_3) = 1$, so the Bass--Guivarc'h volume growth degree is $D = 1\cdot 2 + 2\cdot 1 = 4$. Consequently $u(o) < \infty$ with $u(x) \asymp (1 + |x|)^{-2}$, and Lemma~\ref{lem:fejer} yields the explicit exterior decay
+\[
+  E(\mathrm{ext}_r) \lesssim r^{-1} \longrightarrow 0 \qquad (r \to \infty).
+\]
+This example sharply illustrates why the variational $L^{1/2}$ Schur complement is essential: bounding evidence naively by the squared field amplitude $\|u|_{A_r}\|_2^2 \asymp r^4 \cdot r^{-4} = \Theta(1)$ (ignoring vacuum correlations $X = \frac{1}{2}L^{-1/2}$) fails to decay at $D = 4$ and diverges logarithmically over $\mathrm{ext}_r$, whereas testing against $L^{1/2}$ via finite-range Fej\'er polynomials lowers the exponent by one full power to $r^{3-D} = r^{-1}$.
+\end{example}
+
+\begin{example}[Non-Amenable, Gapless Exponential, and Intermediate-Growth Cayley Graphs]\label{ex:exp}
+Theorem~\ref{thm:z3} rules out every group outside the virtually nilpotent class uniformly, regardless of whether $L$ possesses a spectral gap:
+\begin{itemize}
+  \item \emph{Non-amenable (gapped) Cayley graphs:} On a free group $F_m$ ($m \ge 2$) or any non-amenable Cayley graph, Kesten's theorem provides a spectral gap $\lambda_0 := \inf\operatorname{spec}(L) > 0$. Setting $1 - \lambda p(\lambda) = (1 - \lambda)^r$ in Lemma~\ref{lem:fejer} directly gives exponential exterior decay $E(\mathrm{ext}_r) \le \frac{1}{4}\lambda_0^{-3/2}(1 - \lambda_0)^{2r}$.
+  \item \emph{Gapless amenable exponential-growth and intermediate-growth groups:} On amenable groups of exponential growth such as the lamplighter group $\mathbb{Z}_2 \wr \mathbb{Z}$ or the solvable Baumslag--Solitar group $\mathrm{BS}(1, 2)$, as well as on groups of intermediate growth such as Grigorchuk's group, $\inf\operatorname{spec}(L) = 0$ (no spectral gap). Nevertheless, $V(R)$ exceeds every polynomial $R^D$, so Lemma~\ref{lem:fejer} applies for arbitrarily large $D$ and yields super-polynomial decay $E(\mathrm{ext}_r) = O(r^{-\infty})$.
+\end{itemize}
+\end{example}
+
+\begin{remark}[Boundary of the Classification: Positive Temperature $T > 0$ and Massive Fields $m > 0$]
+Both the zero-temperature vacuum and masslessness are strictly necessary for persistent distant observability even on $\mathbb{Z}^3$:
+\begin{itemize}
+  \item \emph{Positive temperature ($T > 0$):} Thermal fluctuations inflate the low-frequency position covariance from $\frac{1}{2}\lambda^{-1/2}$ to $\frac{1}{2}\lambda^{-1/2}\coth(\sqrt{\lambda}/(2T)) \ge T/\lambda$, so Theorem~\ref{thm:z3}(4) forces $\lim_{r\to\infty} E_T(\mathrm{ext}_r) = 0$ on every transient group, including $\mathbb{Z}^3$.
+  \item \emph{Massive fields ($m > 0$):} Replacing $L$ by the massive stiffness $L_m = L + m^2 I$ shifts the spectrum into $[m^2, 1 + m^2]$ and screens the static Green function $u_m = L_m^{-1}\delta_o$ exponentially. Choosing the polynomial $p$ of degree $r - 1$ defined by $1 - \lambda_m p(\lambda_m) = \bigl(1 - \lambda_m/(1 + m^2)\bigr)^r = \bigl((1 - \lambda)/(1 + m^2)\bigr)^r$ (so $\operatorname{supp}(p(L_m)\delta_o) \subset \{|x| < r\}$) in the proof of Lemma~\ref{lem:fejer} immediately gives the uniform exponential suppression
+  \[
+    E^{(m)}(\mathrm{ext}_r) \;\le\; \frac{1}{4}\int_0^1 (\lambda + m^2)^{-3/2}\left(\frac{1 - \lambda}{1 + m^2}\right)^{2r}\,d\mu(\lambda) \;\le\; \frac{1}{4 m^3}\,(1 + m^2)^{-2r}
+  \]
+  on every Cayley graph $G$, including $\mathbb{Z}^3$.
+\end{itemize}
 \end{remark}
 
-\begin{remark}[Active Broadcast Consequence]
-In companion work on finite-rate quantum copying protocols along the generating edges of $G$ under a complementary-record disturbance rate $B$~\cite{HelminenPassiveZ32026}, combining Theorem~\ref{thm:z3} ($V(r) = \Theta(r^3)$) with the causal propagation bound yields an optimal active broadcasting time $T_{\mathrm{broadcast}}(N) = \Theta(N^{1/3}/B)$ to $N$ independently readable receivers.
-\end{remark}
-
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \small
-\caption{Classification of passive monopole observability across infinite finitely generated Cayley networks.}
+\caption{Classification of passive monopole observability across infinite finitely generated Cayley networks ($T = 0$, $m = 0$).}
 \begin{tabular}{@{}lcc@{}}
 \toprule
 Group Geometry Class & Finite Self-Energy & Persistent Shell Evidence \\
@@ -100,20 +268,23 @@ Group Geometry Class & Finite Self-Energy & Persistent Shell Evidence \\
 Virtually $\mathbb{Z}$ ($D = 1$) & No & --- \\
 Virtually $\mathbb{Z}^2$ ($D = 2$) & No & --- \\
 \textbf{Virtually $\mathbb{Z}^3$ ($D = 3$)} & \textbf{Yes} & \textbf{Yes ($\Theta(1)$)} \\
-Virtually nilpotent ($D \ge 4$) & Yes & No ($O(r^{3-D})$) \\
-Intermediate growth & Yes & No ($O(r^{-\infty})$) \\
+Virtually nilpotent ($D \ge 4$, e.g.\ $H_3(\mathbb{Z})$) & Yes & No ($O(r^{3-D})$) \\
+Intermediate growth (e.g.\ Grigorchuk) & Yes & No ($O(r^{-\infty})$) \\
 Exponential growth (gapped or gapless) & Yes & No ($O(r^{-\infty})$) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{12}
+\bibitem{BanchiBraunsteinPirandola2015} L.~Banchi, S.~L.~Braunstein, and S.~Pirandola, \emph{Quantum fidelity for arbitrary Gaussian states}, Phys.\ Rev.\ Lett.\ \textbf{115} (2015), 260501.
+\bibitem{Barlow2004} M.~T.~Barlow, \emph{Which values of the volume growth and escape time exponent are possible for a graph?}, Rev.\ Mat.\ Iberoamericana \textbf{20} (2004), 1--31.
 \bibitem{Bass1972} H.~Bass, \emph{The degree of polynomial growth of finitely generated nilpotent groups}, Proc.\ London Math.\ Soc.\ \textbf{25} (1972), 603--614.
+\bibitem{GrigoryanTelcs2002} A.~Grigor'yan and A.~Telcs, \emph{Harnack inequalities and sub-Gaussian estimates for random walks}, Math.\ Ann.\ \textbf{324} (2002), 521--556.
 \bibitem{Gromov1981} M.~Gromov, \emph{Groups of polynomial growth and expanding maps}, Publ.\ Math.\ IH\'ES \textbf{53} (1981), 53--73.
 \bibitem{Guivarch1973} Y.~Guivarc'h, \emph{Croissance polynomiale et p\'eriodes des fonctions harmoniques}, Bull.\ Soc.\ Math.\ France \textbf{101} (1973), 333--379.
 \bibitem{HebischSaloffCoste1993} W.~Hebisch and L.~Saloff-Coste, \emph{Gaussian estimates for Markov chains and random walks on groups}, Ann.\ Probab.\ \textbf{21} (1993), 673--709.
 \bibitem{Kleiner2010} B.~Kleiner, \emph{A new proof of Gromov's theorem on groups of polynomial growth}, J.\ Amer.\ Math.\ Soc.\ \textbf{23} (2010), 815--829.
+\bibitem{Scutaru1998} H.~Scutaru, \emph{Fidelity for displaced squeezed thermal states and the oscillator semigroup}, J.\ Phys.\ A: Math.\ Gen.\ \textbf{31} (1998), 3659--3663.
 \bibitem{VaropoulosSaloffCosteCoulhon1992} N.~Th.~Varopoulos, L.~Saloff-Coste, and T.~Coulhon, \emph{Analysis and Geometry on Groups}, Cambridge Univ.\ Press (1992).
-\bibitem{HelminenPassiveZ32026} J.~Helminen, \emph{Verification scripts and companion source bundle}, \url{https://github.com/jounih/passive-evidence-virtually-z3} (2026).
 \end{thebibliography}
 \end{document}
